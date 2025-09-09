@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.Ms Studio - Design & Digital Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #FAFAF8;
+            --color-text: #0A0A0B;
+            --color-text-light: #6B6B6D;
+            --color-accent: #D32F2F;
+            --color-border: #E4E4E7;
+            --color-hover: #F5F5F4;
+            --spacing-unit: 8px;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 250, 248, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            grid-column: span 12;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            margin-bottom: 48px;
+        }
+
+        .hero h1 .accent {
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--color-text-light);
+            max-width: 600px;
+            line-height: 1.5;
+            margin-bottom: 64px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 64px;
+            padding-top: 48px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+        }
+
+        .meta-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Section Headers */
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            grid-column: span 12;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+        }
+
+        .section-headline {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        /* Works Grid */
+        .works-filter {
+            grid-column: span 12;
+            display: flex;
+            gap: 24px;
+            margin-bottom: 64px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--color-text-light);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .filter-btn.active {
+            color: var(--color-text);
+            border-color: var(--color-text);
+        }
+
+        .filter-btn:hover {
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .work-item {
+            grid-column: span 4;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .work-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .work-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: var(--color-hover);
+            border: 1px solid var(--color-border);
+            margin-bottom: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-item:hover .work-image img {
+            transform: scale(1.05);
+        }
+
+        .work-category {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 8px;
+        }
+
+        .work-title {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .work-description {
+            font-size: 14px;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+
+        /* Services */
+        .service-item {
+            grid-column: span 4;
+            padding: 48px 32px;
+            background: white;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+
+        .service-number {
+            font-size: 48px;
+            font-weight: 200;
+            color: var(--color-accent);
+            margin-bottom: 24px;
+            font-feature-settings: "tnum";
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: var(--color-text-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .service-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 4px 12px;
+            background: var(--color-bg);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* About */
+        .about-content {
+            grid-column: span 8;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        /* Contact */
+        .contact-content {
+            grid-column: span 6;
+        }
+
+        .contact-item {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .contact-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 12px;
+        }
+
+        .contact-value {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .contact-value a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: var(--color-text-light);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-text);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .work-item,
+            .service-item {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .work-item,
+            .service-item,
+            .about-content,
+            .contact-content {
+                grid-column: span 12;
+            }
+
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Scroll animations */
+        [data-scroll] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        [data-scroll].in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">.Ms Studio</div>
+            <ul class="nav-menu">
+                <li><a href="#works">Works</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="grid">
+                <div class="hero-content">
+                    <h1>Design that<br><span class="accent">drives action</span></h1>
+                    <p class="hero-subtitle">
+                        福岡を拠点に、デザインとデジタルソリューションで<br>
+                        ビジネスの成長を支援するクリエイティブスタジオ
+                    </p>
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Focus</span>
+                            <span class="meta-value">EC / Brand Design</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Location</span>
+                            <span class="meta-value">Fukuoka, Japan</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Since</span>
+                            <span class="meta-value">2020</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="section-header">
+                    <div class="section-title">Selected Works</div>
+                    <h2 class="section-headline">実績とプロジェクト</h2>
+                </div>
+
+                <div class="works-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="branding">Branding</button>
+                    <button class="filter-btn" data-filter="web">Web Design</button>
+                    <button class="filter-btn" data-filter="ec">EC / Shopify</button>
+                    <button class="filter-btn" data-filter="graphic">Graphic</button>
+                </div>
+
+                <!-- Work Items -->
+                <div class="work-item" data-category="ec" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">EC Development</div>
+                    <h3 class="work-title">海老平や ECサイト構築</h3>
+                    <p class="work-description">50年続く海鮮小売店のShopify構築とブランドリニューアル</p>
+                </div>
+
+                <div class="work-item" data-category="branding" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">Brand Identity</div>
+                    <h3 class="work-title">ブランドアイデンティティ設計</h3>
+                    <p class="work-description">スタートアップ企業のVI開発とガイドライン策定</p>
+                </div>
+
+                <div class="work-item" data-category="web" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">Web Design</div>
+                    <h3 class="work-title">コーポレートサイトデザイン</h3>
+                    <p class="work-description">成果に繋がるLP設計とUI/UX最適化</p>
+                </div>
+
+                <div class="work-item" data-category="graphic" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">Graphic Design</div>
+                    <h3 class="work-title">販促ツールデザイン</h3>
+                    <p class="work-description">Instagram運用とリール動画のディレクション</p>
+                </div>
+
+                <div class="work-item" data-category="branding" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">Visual Design</div>
+                    <h3 class="work-title">ビジュアルコミュニケーション</h3>
+                    <p class="work-description">Canvaテンプレート開発と運用支援</p>
+                </div>
+
+                <div class="work-item" data-category="web" data-scroll>
+                    <div class="work-image">
+                        <!-- プレースホルダー -->
+                    </div>
+                    <div class="work-category">UI/UX Design</div>
+                    <h3 class="work-title">アプリケーションUI設計</h3>
+                    <p class="work-description">ユーザー体験を最適化するインターフェース開発</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="section-header">
+                    <div class="section-title">Services</div>
+                    <h2 class="section-headline">提供サービス</h2>
+                </div>
+
+                <div class="service-item" data-scroll>
+                    <div class="service-number">01</div>
+                    <h3 class="service-title">EC構築・運用</h3>
+                    <p class="service-description">
+                        Shopifyを中心としたECサイト構築から、運用改善まで一貫してサポート。売上に直結する導線設計を実現します。
+                    </p>
+                    <div class="service-skills">
+                        <span class="skill-tag">Shopify</span>
+                        <span class="skill-tag">Liquid</span>
+                        <span class="skill-tag">EC運用</span>
+                        <span class="skill-tag">決済導入</span>
+                    </div>
+                </div>
+
+                <div class="service-item" data-scroll>
+                    <div class="service-number">02</div>
+                    <h3 class="service-title">ブランドデザイン</h3>
+                    <p class="service-description">
+                        ロゴからVI開発まで、ブランドの核となるビジュアルアイデンティティを構築。一貫性のあるブランド体験を創出します。
+                    </p>
+                    <div class="service-skills">
+                        <span class="skill-tag">ロゴデザイン</span>
+                        <span class="skill-tag">VI開発</span>
+                        <span class="skill-tag">ガイドライン</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                </div>
+
+                <div class="service-item" data-scroll>
+                    <div class="service-number">03</div>
+                    <h3 class="service-title">デジタルマーケティング</h3>
+                    <p class="service-description">
+                        InstagramやLINEを活用した顧客導線の設計。データに基づいた改善で、継続的な成果を生み出します。
+                    </p>
+                    <div class="service-skills">
+                        <span class="skill-tag">SNS運用</span>
+                        <span class="skill-tag">リール制作</span>
+                        <span class="skill-tag">LINE構築</span>
+                        <span class="skill-tag">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="section-header">
+                    <div class="section-title">About</div>
+                    <h2 class="section-headline">スタジオについて</h2>
+                </div>
+
+                <div class="about-content" data-scroll>
+                    <p class="about-text">
+                        .Ms Studioは、デザインの力でビジネスの成長を支援するクリエイティブスタジオです。
+                        「美しいだけ」のデザインではなく、ユーザーの行動を促し、売上に直結する実践的なソリューションを提供します。
+                    </p>
+                    <p class="about-text">
+                        福岡で50年以上続く海鮮小売店「海老平や」の運営経験を活かし、
+                        現場の視点から本当に必要なデザインとシステムを構築。
+                        理論と実践の両面から、クライアントのビジネスを支援します。
+                    </p>
+                    <div class="about-details">
+                        <div>
+                            <h4 style="margin-bottom: 16px; font-weight: 500;">主な取引先</h4>
+                            <p style="color: var(--color-text-light); line-height: 1.8;">
+                                地域密着型小売店<br>
+                                スタートアップ企業<br>
+                                個人事業主・クリエイター
+                            </p>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 16px; font-weight: 500;">使用ツール</h4>
+                            <p style="color: var(--color-text-light); line-height: 1.8;">
+                                Figma / Adobe Creative Suite<br>
+                                Shopify / Liquid<br>
+                                Canva / Instagram / LINE
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="section-header">
+                    <div class="section-title">Contact</div>
+                    <h2 class="section-headline">お問い合わせ</h2>
+                </div>
+
+                <div class="contact-content" data-scroll>
+                    <div class="contact-item">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">
+                            <a href="mailto:hello@ms-studio.jp">hello@ms-studio.jp</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Instagram</div>
+                        <div class="contact-value">
+                            <a href="https://instagram.com/ms.studio" target="_blank">@ms.studio</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Location</div>
+                        <div class="contact-value">Fukuoka, Japan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">© 2025 .Ms Studio. All rights reserved.</div>
+                <div class="copyright">Design & Development by .Ms Studio</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const workItems = document.querySelectorAll('.work-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Filter items
+                const filter = btn.dataset.filter;
+                workItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-scroll]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Add mobile menu styles dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @media (max-width: 768px) {
+                .nav-menu.active {
+                    display: flex;
+                    position: fixed;
+                    top: 65px;
+                    left: 0;
+                    right: 0;
+                    background: var(--color-bg);
+                    flex-direction: column;
+                    padding: 40px;
+                    border-bottom: 1px solid var(--color-border);
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                }
+                
+                .menu-toggle.active span:nth-child(1) {
+                    transform: rotate(45deg) translate(5px, 5px);
+                }
+                
+                .menu-toggle.active span:nth-child(2) {
+                    opacity: 0;
+                }
+                
+                .menu-toggle.active span:nth-child(3) {
+                    transform: rotate(-45deg) translate(5px, -5px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
